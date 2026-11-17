@@ -6,7 +6,7 @@
 
 ## Download
 
-Hent den nyeste version under [GitHub Releases](https://github.com/AidedPolecat6/pdf-search/releases/latest):
+Hent den nyeste version under [GitHub Releases](https://github.com/Aided6/pdf-search/releases/latest):
 
 - `PDF Search Setup` installerer programmet i Windows.
 - `PDF Search Portable` kan startes direkte uden installation.
@@ -176,7 +176,7 @@ Repositoryet indeholder kildekode og ikon, men ingen PDF-dokumenter, sandhedssæ
 
 ## Licens
 
-PDF Search er fri software under [GNU General Public License version 3](LICENSE), kun denne version (`GPL-3.0-only`). Copyright © 2026 AidedPolecat6.
+PDF Search er fri software under [GNU General Public License version 3](LICENSE), kun denne version (`GPL-3.0-only`). Copyright © 2026 Aided6.
 
 Tredjepartskomponenter beholder deres egne kompatible licenser. Se [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Licensen omfatter ikke brugerens PDF-filer eller tredjepartsstandarder.
 ## Prioriterede søgeudtryk
