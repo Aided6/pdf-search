@@ -2,7 +2,7 @@
 
 **PDF Search** er et offline Windows-program til hurtig søgning i lokale PDF-dokumenter med præcise henvisninger til dokument, fysisk PDF-side og bestemmelse. PDF-tekst, OCR, søgeindeks og et eventuelt privat sandhedssæt behandles lokalt på computeren.
 
-![PDF Search i fuldskærm med søgeresultater og PDF-fremviser](docs/pdf-search-fullscreen.png)
+![PDF Search v0.1.3 med kompakt bibliotek og større PDF-fremviser, vist uden private data](docs/pdf-search-fullscreen.png)
 
 ## Download
 
