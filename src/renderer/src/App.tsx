@@ -66,6 +66,7 @@ export default function App(): React.JSX.Element {
   const [activity, setActivity] = useState<Activity | null>({ message: 'Starter PDF Search' })
   const [queryError, setQueryError] = useState<string | null>(null)
   const [hasSearched, setHasSearched] = useState(false)
+  const [libraryCollapsed, setLibraryCollapsed] = useState(false)
   const [isPending, startTransition] = useTransition()
   const returnFocusRef = useRef<HTMLElement | null>(null)
   const startedRef = useRef(false)
@@ -339,9 +340,14 @@ export default function App(): React.JSX.Element {
       )}
 
       <main className="workspace">
-        <aside className="library-panel">
+        <aside className={`library-panel${libraryCollapsed ? ' library-collapsed' : ''}`}>
           <div className="panel-heading">
             <span className="eyebrow">Bibliotek</span>
+            {document.documentElement.dataset.theme === 'public' && (
+              <button className="secondary-button library-toggle" aria-expanded={!libraryCollapsed} onClick={() => setLibraryCollapsed(!libraryCollapsed)}>
+                {libraryCollapsed ? 'Vis bibliotek' : 'Skjul bibliotek'}
+              </button>
+            )}
             <h2>{files.length} dokumenter</h2>
           </div>
           <button className="secondary-button full-width" disabled={Boolean(activity) || isIndexing} onClick={() => void chooseFolder()}>Vælg PDF-mappe</button>
