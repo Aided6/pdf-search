@@ -36,7 +36,7 @@ SPD offentlig elbil lader
 
 Programmet anvender faglige synonymer, afsnitsoverskrifter og vægtning af sjældnere matchende ord til at finde relevante formuleringer i dokumenterne. En udtrykkelig BEK/LBK-henvisning prioriterer det nævnte dokument.
 
-Publikationer med DS-sprogdeklarationen “på engelsk” udelukkes fra søgningen. I erklæret dansk/engelske publikationer medtages kun sider markeret `(da)`. Engelske IEC-sidehoveder og sider markeret “English Version” udelukkes også. Publikationer uden disse sprogmarkeringer kræver særskilt kontrol. Filteret gælder også, når alle dokumenter er valgt.
+Engelske publikationer er søgbare, også sider med engelske IEC-sidehoveder eller “English Version”. I erklæret dansk/engelske publikationer medtages kun sider markeret `(da)`, så den danske udgave bruges frem for den engelske paralleltekst.
 
 Brug dobbelte citationstegn, når en bestemt frase skal forekomme i PDF-teksten:
 

@@ -5,11 +5,17 @@ import type { IndexedFragment } from './types'
 const fragment = (id: string, documentPath: string, physicalPage: number, text: string) =>
   ({ id, documentPath, physicalPage, text } as IndexedFragment)
 
-test('excludes all pages of English publications including Danish covers and numeric tables', () => {
+test('retains English publications including Danish covers and numeric tables', () => {
   const fragments = [fragment('cover', 'english', 1, 'Dansk standard'),
     fragment('metadata', 'english', 2, 'DS-publikationen er på\nengelsk.'),
     fragment('table', 'english', 10, '1 2 3 4'), fragment('danish', 'danish', 1, 'Danske regler')]
-  expect(searchableFragments(fragments).map(f => f.id)).toEqual(['danish'])
+  expect(searchableFragments(fragments).map(f => f.id)).toEqual(['cover', 'metadata', 'table', 'danish'])
+})
+
+test('retains English page headers in publications without a language declaration', () => {
+  const fragments = [fragment('iec', 'english', 10, '– 4 – IEC 61936:2021\nPower transformers'),
+    fragment('en', 'english', 3, 'English Version')]
+  expect(searchableFragments(fragments).map(f => f.id)).toEqual(['iec', 'en'])
 })
 
 test('retains entire marked Danish pages of bilingual documents and no English counterpart', () => {

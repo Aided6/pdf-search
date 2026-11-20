@@ -100,17 +100,19 @@ describe('DocumentSearch', () => {
     expect(highlightGroupsForQuery('"opmærkes"').synonyms).toEqual([])
   })
 
-  it('excludes English publications even through quoted search and truth boosting', () => {
+  it('searches English publications with quotes, truth boosting and document selection', () => {
     const search = new DocumentSearch([
       fragment({ id: 'metadata', documentPath: 'english.pdf', documentName: 'English standard.pdf',
         provision: 'Side uden identificeret bestemmelse', text: 'DS-publikationen er på engelsk.' }),
       fragment({ id: 'english', documentPath: 'english.pdf', documentName: 'English standard.pdf', physicalPage: 10,
-        provision: '1.1', text: 'Earth electrodes shall resist corrosion.' }),
+        provision: '1.1', text: 'Earth electrodes shall resist corrosion. Power transformers.' }),
       fragment({ id: 'danish', provision: '1.1', text: 'Jordelektroder skal modstå korrosion.' })
     ], [{ id: 'truth', question: 'Earth electrodes corrosion', document: 'English standard', provision: '1.1',
       physicalPage: 10, answer: '', explanation: '', keywords: '' }])
-    expect(search.search('Earth electrodes corrosion').every(result => result.documentPath !== 'english.pdf')).toBe(true)
-    expect(search.search('"Earth electrodes"')).toEqual([])
+    expect(search.search('Earth electrodes corrosion')[0].id).toBe('english')
+    expect(search.search('"Earth electrodes"').map(result => result.id)).toEqual(['english'])
+    expect(search.search('transformers', 20, new Set(['english.pdf'])).map(result => result.id)).toEqual(['english'])
+    expect(search.search('transformers', 20, new Set())).toEqual([])
     expect(search.search('jordelektroder')[0].id).toBe('danish')
   })
   it('matches RCD and fejlstrømsafbryder in both directions while keeping quoted searches literal', () => {
