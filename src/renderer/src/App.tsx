@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { buildIndex } from './indexer'
 import { PdfViewer } from './PdfViewer'
+import { AccentPicker } from './AccentPicker'
 import { DocumentSearch } from '../../shared/search'
 import { parseQuery } from '../../shared/normalize'
 import type { BenchmarkResult, IndexProgress, PdfFile, SearchResult, StoredIndex, TextSource, TruthSet } from '../../shared/types'
@@ -322,6 +323,7 @@ export default function App(): React.JSX.Element {
           <div className="brand-mark">§</div>
           <div><strong>PDF Search</strong><span>Lovgivning og standarder</span></div>
         </div>
+        {document.documentElement.dataset.theme === 'public' && <AccentPicker />}
         <div className="offline-banner">
           <span className="offline-dot" />
           <div><strong>OFFLINE DOKUMENTSØGNING</strong><span>Ingen data forlader computeren</span></div>

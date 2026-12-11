@@ -13,8 +13,7 @@ html[data-theme="public"] {
   --border-strong: #8fa796;
   --text: #243b32;
   --muted: #56685d;
-  --blue: #216348;
-  --blue-strong: #164b36;
+  --blue: var(--accent-ink, #216348);
   --amber: #855900;
   --green: #216348;
   --red: #a32a36;
@@ -24,14 +23,18 @@ html[data-theme="public"] {
 html[data-theme="public"] {
   * { scrollbar-color: #94a99b #edf1e9; }
   ::selection { color: #163527; background: #c9e3ca; }
-  .topbar { height: 68px; background: #214a38; color: #fffdf5; border: 0; }
+  .topbar { height: 68px; background: var(--accent-fill, #214a38); color: var(--accent-foreground, #fffdf5); border: 0; }
   .brand-block { padding: 0 32px; gap: 18px; }
   .brand-block strong { font-family: Georgia, serif; font-size: 30px; font-weight: 400; }
-  .brand-block span { color: #d2e4d4; letter-spacing: .15em; }
-  .brand-mark { background: transparent; color: #fff5cc; border: 0; border-radius: 0; box-shadow: none; font: 44px Georgia, serif; }
-  .offline-banner { background: transparent; color: #fffdf5; border: 0; border-left: 1px solid #6e8c77; border-radius: 0; }
-  .offline-banner span:last-child { color: #d2e4d4; }
-  .offline-dot { background: #bcdbb8; }
+  .brand-block span { color: var(--accent-foreground, #d2e4d4); letter-spacing: .15em; }
+  .brand-mark { background: transparent; color: var(--accent-foreground, #fff5cc); border: 0; border-radius: 0; box-shadow: none; font: 44px Georgia, serif; }
+  .offline-banner { background: transparent; color: inherit; border: 0; border-left: 1px solid #6e8c77; border-radius: 0; }
+  .offline-banner span:last-child { color: var(--accent-foreground, #d2e4d4); }
+  .offline-dot { background: var(--accent-foreground, #bcdbb8); }
+  .accent-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; }
+  .accent-picker :is(select, input, button) { height: 30px; border: 1px solid var(--border-strong); border-radius: 3px; background: #fff; color: var(--text); font: inherit; }
+  .accent-picker input { width: 36px; cursor: pointer; }
+  .accent-picker :focus-visible { outline: 2px solid currentColor; outline-color: var(--accent-foreground, #fff); outline-offset: 2px; }
   .workspace { grid-template-columns: minmax(350px, 2fr) minmax(500px, 3fr); gap: 0; }
   .library-panel { grid-column: 1 / -1; display: grid; grid-template-columns: 240px 1fr 1fr; gap: 8px 24px; padding: 20px 32px; border: 0; border-bottom: 2px solid var(--border-strong); overflow: visible; }
   .panel-heading { margin: 0; }
@@ -57,8 +60,8 @@ html[data-theme="public"] {
   .empty-state, .no-results { color: var(--text); background: #fff; }
   .search-form input { color: var(--text); background: #fff; border-radius: 3px; }
   .search-form input::placeholder { color: var(--muted); }
-  .primary-button, .search-button, .open-button { color: white; background: var(--blue); border-radius: 3px; }
-  .primary-button:hover:not(:disabled), .search-button:hover:not(:disabled), .open-button:hover:not(:disabled) { background: var(--blue-strong); }
+  .primary-button, .search-button, .open-button { color: var(--accent-foreground, #fff); background: var(--accent-fill, #216348); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--accent-ink, transparent); }
+  .primary-button:hover:not(:disabled), .search-button:hover:not(:disabled), .open-button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-fill, #216348) 82%, var(--accent-shade, #000)); }
   .secondary-button, .viewer-controls button, .icon-button, .document-filter-actions button { color: var(--text); background: #fff; border-color: var(--border-strong); border-radius: 3px; }
   .secondary-button:hover, .document-filter-actions button:hover { color: var(--text); background: var(--surface-hover); }
   .results-list { gap: 0; border-top: 2px solid var(--blue); }
@@ -113,6 +116,13 @@ html[data-theme="public"] {
     .viewer-shell { border-left: 0; border-top: 1px solid var(--border); }
   }
 }
+@media (max-width: 1000px) {
+  html[data-theme="public"] {
+    .topbar { height: auto; min-height: 68px; flex-wrap: wrap; }
+    .accent-picker { order: 1; width: 100%; padding-inline: 16px; }
+  }
+}
+
 @media (max-width: 600px) {
   html[data-theme="public"] {
     .topbar { height: auto; min-height: 80px; }
